@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Ultimate Designer"
+  short_description: "Configure repo stack, design docs, and finish gate"
+policy:
+  allow_implicit_invocation: false

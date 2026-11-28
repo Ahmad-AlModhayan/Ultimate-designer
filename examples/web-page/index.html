@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kestrel Precision Instruments - Meteorological Wall Barometers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #F6F7F9;
+      --surface: #FFFFFF;
+      --surface-alt: #EDF0F4;
+      --ink: #0F1419;
+      --ink-muted: #4C5562;
+      --border: #D8DFE8;
+      --navy: #1D3557;
+      --brass: #AE8234;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+    header {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    .nav-links a { color: inherit; text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      padding: 52px 0 48px;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .serial-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--brass);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 68px;
+      line-height: 0.96;
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      margin-bottom: 24px;
+      max-width: 12ch;
+    }
+    .hero-copy {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 46ch;
+      margin-bottom: 30px;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .btn-main {
+      background: var(--ink);
+      color: #fff;
+      padding: 13px 24px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      padding: 12px 22px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .preset-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-right: 6px;
+    }
+    .preset-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .dial-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .dial-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 20px;
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .hpa-readout {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .forecast-text {
+      font-size: 14px;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+    .spec-band {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 28px 0 36px;
+      gap: 32px;
+    }
+    .spec-item h3 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .spec-item p {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="wordmark">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="#1D3557" stroke-width="1.8" />
+          <line x1="12" y1="12" x2="17" y2="7" stroke="#AE8234" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="2" fill="#0F1419" />
+        </svg>
+        <span>Kestrel Instruments</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#barometers">Barometers</a>
+        <a href="#calibration">Calibration</a>
+        <a href="#marine">Marine Editions</a>
+        <a href="#workshop">Bergen Workshop</a>
+      </nav>
+      <button class="nav-cta">Order Series IV &middot; $640</button>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="serial-tag">SERIES IV &middot; ANEROID WALL BAROMETER &middot; BERGEN</div>
+        <h1>Read the sky before the barometer drops.</h1>
+        <p class="hero-copy">
+          Machined from solid C360 naval brass and sapphire glass in our Bergen workshop. A twin-capsule aneroid movement measures atmospheric shifts to 0.2 hPa with zero batteries or cloud subscriptions.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-main">Commission Brass Edition</button>
+          <button class="btn-outline">Download Calibration Certificate</button>
+        </div>
+        <div class="preset-bar">
+          <span class="preset-lbl">Test Dial:</span>
+          <button class="preset-btn" data-hpa="978" data-state="Gale Front Approaching">978 hPa Storm</button>
+          <button class="preset-btn active" data-hpa="1014" data-state="Steady Sea Breeze">1014 hPa Fair</button>
+          <button class="preset-btn" data-hpa="1032" data-state="High Pressure Ridge">1032 hPa Clear</button>
+        </div>
+      </div>
+
+      <div class="dial-stage">
+        <svg id="baro-svg" viewBox="0 0 360 360" width="330" height="330" role="img" aria-label="Interactive barometric dial">
+          <!-- Outer brass housing -->
+          <circle cx="180" cy="180" r="168" fill="#C49A4B" />
+          <circle cx="180" cy="180" r="158" fill="#AE8234" />
+          <circle cx="180" cy="180" r="149" fill="#FAFBFD" />
+          <circle cx="180" cy="180" r="136" fill="none" stroke="#D8DFE8" stroke-width="1" />
+          <!-- Dial ticks generated cleanly by script -->
+          <g id="dial-ticks"></g>
+          <!-- Center labels -->
+          <text x="180" y="132" text-anchor="middle" fill="#4C5562" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1.8">HECTOPASCALS</text>
+          <text x="180" y="248" text-anchor="middle" fill="#1D3557" font-family="Instrument Serif, Georgia, serif" font-size="19">Kestrel · Bergen</text>
+          <!-- Reference Brass Set Hand -->
+          <g transform="rotate(6 180 180)">
+            <line x1="180" y1="205" x2="180" y2="54" stroke="#AE8234" stroke-width="2" stroke-dasharray="4 3" />
+          </g>
+          <!-- Primary Aneroid Needle -->
+          <g id="main-needle" style="transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);">
+            <line x1="180" y1="216" x2="180" y2="44" stroke="#0F1419" stroke-width="3.2" stroke-linecap="round" />
+            <circle cx="180" cy="216" r="5" fill="#0F1419" />
+          </g>
+          <circle cx="180" cy="180" r="9" fill="#1D3557" />
+          <circle cx="180" cy="180" r="3.5" fill="#FAFBFD" />
+        </svg>
+        <div class="dial-meta">
+          <div class="hpa-readout" id="hpa-readout">1014.0 hPa</div>
+          <div class="forecast-text">
+            <strong id="forecast-label">Steady Sea Breeze</strong><br />
+            <span>Reference needle set at 1013 hPa</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-band" id="calibration">
+      <div class="spec-item">
+        <h3>MOVEMENT PRECISION</h3>
+        <p>&plusmn;0.2 hPa at 20 &deg;C</p>
+      </div>
+      <div class="spec-item">
+        <h3>CASE DIMENSIONS</h3>
+        <p>164 mm &times; 44 mm C360 Brass</p>
+      </div>
+      <div class="spec-item">
+        <h3>ALTITUDE COMPENSATION</h3>
+        <p>0 to 1,500 m Calibration Screw</p>
+      </div>
+      <div class="spec-item">
+        <h3>WARRANTY</h3>
+        <p>Lifetime Mechanical Service</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ticksG = document.getElementById("dial-ticks");
+    let svgTicks = "";
+    // Map 960 hPa (-135 deg) to 1060 hPa (+135 deg)
+    for (let v = 960; v <= 1060; v += 2) {
+      const deg = ((v - 960) / 100) * 270 - 135;
+      const rad = (deg - 90) * (Math.PI / 180);
+      const isMajor = v % 10 === 0;
+      const r1 = isMajor ? 120 : 128;
+      const r2 = 136;
+      const x1 = 180 + Math.cos(rad) * r1;
+      const y1 = 180 + Math.sin(rad) * r1;
+      const x2 = 180 + Math.cos(rad) * r2;
+      const y2 = 180 + Math.sin(rad) * r2;
+      svgTicks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isMajor ? '#0F1419' : '#94A3B8'}" stroke-width="${isMajor ? 1.8 : 1}" />`;
+      if (v % 20 === 0) {
+        const tx = 180 + Math.cos(rad) * 102;
+        const ty = 180 + Math.sin(rad) * 102 + 4;
+        svgTicks += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" fill="#0F1419" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">${v}</text>`;
+      }
+    }
+    ticksG.innerHTML = svgTicks;
+
+    function setPressure(hpa, label) {
+      const deg = ((hpa - 960) / 100) * 270 - 135;
+      document.getElementById("main-needle").setAttribute("transform", `rotate(${deg.toFixed(1)} 180 180)`);
+      document.getElementById("hpa-readout").textContent = `${Number(hpa).toFixed(1)} hPa`;
+      document.getElementById("forecast-label").textContent = label;
+    }
+
+    setPressure(1014, "Steady Sea Breeze");
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        setPressure(btn.dataset.hpa, btn.dataset.state);
+      });
+    });
+  </script>
+</body>
+</html>

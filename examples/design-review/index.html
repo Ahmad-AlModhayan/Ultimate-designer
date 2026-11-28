@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Design Review Report - Two-Axis Audit (Craft vs. Guidelines)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #F6F5F1;
+      color: #16181A;
+      font-family: 'Inter', -apple-system, sans-serif;
+      padding: 28px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      padding-bottom: 18px; border-bottom: 1px solid #DCD9D0; margin-bottom: 22px;
+    }
+    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #64686E; margin-bottom: 6px; }
+    h1 { font-family: 'Newsreader', Georgia, serif; font-size: 32px; font-weight: 500; letter-spacing: -0.02em; }
+    .meta { text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #5D6268; }
+    .axes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+    .axis-panel {
+      background: #FFFFFF;
+      border: 1px solid #DCD9D0;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .axis-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 14px; border-bottom: 1px solid #EAE8E1; margin-bottom: 14px;
+    }
+    .axis-title { font-size: 16px; font-weight: 700; }
+    .axis-sub { font-size: 12px; color: #64686E; margin-top: 2px; }
+    .score-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600;
+      padding: 5px 10px; border-radius: 6px; white-space: nowrap; flex-shrink: 0;
+    }
+    .score-warn { background: #FEF3C7; color: #92400E; }
+    .score-pass { background: #DCFCE7; color: #166534; }
+    .finding {
+      padding: 12px;
+      border: 1px solid #EAE8E1;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #FAF9F6;
+    }
+    .finding:last-child { margin-bottom: 0; }
+    .f-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .sev {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      padding: 2px 7px; border-radius: 4px;
+    }
+    .p0 { background: #FEE2E2; color: #991B1B; }
+    .p1 { background: #FEF3C7; color: #92400E; }
+    .p2 { background: #E0E7FF; color: #3730A3; }
+    .loc { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #52575E; }
+    .f-desc { font-size: 13px; line-height: 1.48; color: #272A2E; }
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+    .card {
+      background: #FFFFFF; border: 1px solid #DCD9D0; border-radius: 10px; padding: 18px 20px;
+    }
+    .card h2 { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+    .vp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .vp-box {
+      border: 1px solid #EAE8E1; border-radius: 8px; padding: 10px; background: #FAF9F6;
+    }
+    .vp-size { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+    .vp-status { font-size: 11.5px; font-weight: 600; }
+    .fix-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+    .fix-list li { display: flex; gap: 8px; }
+    .fix-num { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #991B1B; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="kicker">ULTIMATE DESIGNER &middot; TWO-AXIS PARALLEL CRITIQUE REPORT</div>
+        <h1>Billing &amp; Usage Workspace Audit (PR #418)</h1>
+      </div>
+      <div class="meta">
+        <div>Isolated Fresh-Context Subagents: A + B</div>
+        <div>Baseline: docs/design/design-system.md &middot; WCAG AA</div>
+      </div>
+    </header>
+
+    <div class="axes-grid">
+      <!-- AXIS A -->
+      <section class="axis-panel">
+        <div class="axis-head">
+          <div>
+            <div class="axis-title">Axis A: Craft, Taste &amp; Brief Fit</div>
+            <div class="axis-sub">Hierarchy, domain copy, visual restraint, brief alignment</div>
+          </div>
+          <span class="score-pill score-pass">Strong (0 P0, 1 P1, 1 P2)</span>
+        </div>
+
+        <div class="finding">
+          <div class="f-top"><span class="sev p1">P1</span><span class="loc">UsageSummaryBar.tsx:34</span></div>
+          <div class="f-desc">Three equal-weight stat cards obscure the single critical metric (projected overage date). Foreground overage status cleanly above secondary totals.</div>
+        </div>
+
+        <div class="finding">
+          <div class="f-top"><span class="sev p2">P2</span><span class="loc">PlanUpgradeBanner.tsx:19</span></div>
+          <div class="f-desc">Trailing arrow appended to "Upgrade Now &rarr;" reads generic; rename action directly to "Switch to Team Plan".</div>
+        </div>
+
+        <div class="finding">
+          <div class="f-top"><span class="sev p2">PASS</span><span class="loc">Surface Depth &amp; Voice</span></div>
+          <div class="f-desc">Consistent 1px hairline border system matches docs/design/design-system.md with zero decorative card shadows.</div>
+        </div>
+      </section>
+
+      <!-- AXIS B -->
+      <section class="axis-panel">
+        <div class="axis-head">
+          <div>
+            <div class="axis-title">Axis B: Guidelines, Tokens &amp; Browser Gate</div>
+            <div class="axis-sub">Accessibility, component anatomy, tokens, rendered viewports</div>
+          </div>
+          <span class="score-pill score-warn">1 Blocking (1 P0, 1 P1, 1 P2)</span>
+        </div>
+
+        <div class="finding">
+          <div class="f-top"><span class="sev p0">P0</span><span class="loc">InvoiceTableRow.tsx:72 (390px)</span></div>
+          <div class="f-desc">Flex wrapper lacks min-w-0 on invoice label, pushing Download icon button 22px past mobile viewport edge (scrollWidth 412 &gt; 390).</div>
+        </div>
+
+        <div class="finding">
+          <div class="f-top"><span class="sev p1">P1</span><span class="loc">CancelPlanDialog.tsx:28</span></div>
+          <div class="f-desc">Icon-only close button lacks aria-label and CancelPlanDialog omits DialogTitle for screen reader announcement.</div>
+        </div>
+
+        <div class="finding">
+          <div class="f-top"><span class="sev p2">P2</span><span class="loc">UsageQuotaGauge.tsx:51</span></div>
+          <div class="f-desc">Usage count numbers lack font-variant-numeric: tabular-nums, causing horizontal jitter during filter switch.</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="bottom-grid">
+      <div class="card">
+        <h2>Browser Finish Gate Matrix</h2>
+        <div class="vp-grid">
+          <div class="vp-box">
+            <div class="vp-size">1440 x 900</div>
+            <div class="vp-status" style="color:#166534;">PASS &middot; 0 overflow</div>
+          </div>
+          <div class="vp-box">
+            <div class="vp-size">1024 x 768</div>
+            <div class="vp-status" style="color:#166534;">PASS &middot; 0 overflow</div>
+          </div>
+          <div class="vp-box">
+            <div class="vp-size">768 x 1024</div>
+            <div class="vp-status" style="color:#166534;">PASS &middot; 0 broken img</div>
+          </div>
+          <div class="vp-box" style="border-color:#FCA5A5; background:#FEF2F2;">
+            <div class="vp-size">390 x 844</div>
+            <div class="vp-status" style="color:#991B1B;">FAIL &middot; 22px overflow</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Top 3 Fix Order</h2>
+        <ul class="fix-list">
+          <li><span class="fix-num">1.</span><span>Add <code>min-w-0 truncate</code> in <code>InvoiceTableRow.tsx:72</code> to clear P0 mobile overflow.</span></li>
+          <li><span class="fix-num">2.</span><span>Add <code>DialogTitle</code> and close <code>aria-label</code> in <code>CancelPlanDialog.tsx:28</code>.</span></li>
+          <li><span class="fix-num">3.</span><span>Elevate overage warning hierarchy in <code>UsageSummaryBar.tsx:34</code>.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

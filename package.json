@@ -1,0 +1,23 @@
+{
+  "name": "ultimate-designer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Composable agent design skills: sharp workflows, anti-slop craft foundations, and browser-verified finish gates.",
+  "homepage": "https://github.com/Ahmad-AlModhayan/Ultimate-designer#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ahmad-AlModhayan/Ultimate-designer"
+  },
+  "license": "MIT",
+  "scripts": {
+    "check-skills": "node scripts/check-skills.mjs",
+    "check-plugin-version": "node scripts/sync-plugin-version.mjs --check",
+    "sync-version": "node scripts/sync-plugin-version.mjs",
+    "check": "npm run check-skills && npm run check-plugin-version"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  },
+  "packageManager": "npm@11.5.1"
+}

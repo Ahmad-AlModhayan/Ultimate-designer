@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Build Motion Video - Deterministic Seekable Launch Film</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0B0D10;
+      color: #F4F5F6;
+      font-family: 'Inter', -apple-system, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 36px;
+      gap: 16px;
+    }
+    .studio-top {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .title-group h1 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+    .title-group span { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #8B939E; }
+    .ledger-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      background: #14181E;
+      border: 1px solid #262D37;
+      padding: 7px 12px;
+      border-radius: 6px;
+      color: #D2D8E0;
+    }
+    .cinema-wrap {
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      max-height: 620px;
+      background: #111419;
+      border: 1px solid #282F3A;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Carrier grid background */
+    .stage-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .scene {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      padding: 56px;
+      pointer-events: none;
+    }
+    .scene-1-word {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 76px; font-weight: 700; letter-spacing: -0.04em;
+      text-align: center;
+      line-height: 1.02;
+    }
+    .scene-2-layout {
+      width: 100%; max-width: 960px;
+      display: grid; grid-template-columns: 0.98fr 1.02fr; gap: 40px; align-items: center;
+    }
+    .s2-kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #D97A46; margin-bottom: 14px;
+    }
+    .s2-h2 {
+      font-family: 'Space Grotesk', sans-serif; font-size: 46px; line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 16px;
+    }
+    .s2-sub { font-size: 16px; color: #9DA6B3; line-height: 1.55; }
+    .carrier-card {
+      background: #181D24; border: 1px solid #2C3542; border-radius: 12px; padding: 24px;
+    }
+    .metric-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 12px 0; border-bottom: 1px solid #262E3A;
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px; white-space: nowrap;
+    }
+    .metric-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .scene-3-final {
+      text-align: center;
+    }
+    .s3-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 92px; font-weight: 700; letter-spacing: -0.04em;
+      color: #F4F5F6;
+      font-variant-numeric: tabular-nums;
+    }
+    .s3-cap { font-size: 18px; color: #9DA6B3; margin-top: 8px; }
+    /* Carrier accent bar spanning across scenes */
+    .carrier-rule {
+      position: absolute; bottom: 0; left: 0; height: 4px; background: #D97A46;
+    }
+    /* Scrubber Controls */
+    .transport {
+      width: 100%; max-width: 1120px;
+      background: #13171D; border: 1px solid #262D37; border-radius: 10px;
+      padding: 12px 18px;
+      display: flex; align-items: center; gap: 18px;
+    }
+    .play-btn {
+      background: #F4F5F6; color: #0B0D10; border: none; border-radius: 6px;
+      padding: 8px 16px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .scrubber { flex: 1; accent-color: #D97A46; cursor: pointer; }
+    .timecode {
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #C2C9D2;
+      font-variant-numeric: tabular-nums; min-width: 150px; text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-top">
+    <div class="title-group">
+      <h1>Ultimate Designer &middot; Launch Film Timeline</h1>
+      <span>Deterministic Seekable HTML Composition &middot; Zero Idle Wobble &middot; Matched Exit/Entry Momentum</span>
+    </div>
+    <div class="ledger-badge" id="ledger-status">Current: LEFT &middot; Seam 1->2 &middot; power4.in -> power4.out</div>
+  </div>
+
+  <div class="cinema-wrap">
+    <div class="stage-grid"></div>
+
+    <!-- Scene 1: 0.0s - 2.6s -->
+    <div class="scene" id="scene-1">
+      <div class="scene-1-word">Ship design<br />without drift.</div>
+    </div>
+
+    <!-- Scene 2: 2.2s - 5.6s -->
+    <div class="scene" id="scene-2">
+      <div class="scene-2-layout">
+        <div>
+          <div class="s2-kicker">VECTOR LAW &middot; CARRIER SEAM</div>
+          <div class="s2-h2">Twenty skills,<br />one visual spine.</div>
+          <p class="s2-sub">Tokens locked across sessions, prototypes tested live in the host app, and every PR checked in real Chromium viewports.</p>
+        </div>
+        <div class="carrier-card">
+          <div class="metric-row"><span>Workflows (User-Invoked)</span><span style="color:#D97A46;">12 skills</span></div>
+          <div class="metric-row"><span>Foundations (Model-Invoked)</span><span style="color:#52B788;">8 skills</span></div>
+          <div class="metric-row"><span>Browser Viewports Verified</span><span>1440 · 1024 · 768 · 390</span></div>
+          <div class="metric-row"><span>Two-Axis Critique Gate</span><span>Craft + Guidelines</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 3: 5.2s - 8.0s -->
+    <div class="scene" id="scene-3">
+      <div class="scene-3-final">
+        <div class="s3-num">0 ms drift.</div>
+        <div class="s3-cap">Run /design-brief &rarr; /build-product-ui &rarr; /design-review</div>
+      </div>
+    </div>
+
+    <div class="carrier-rule" id="carrier-rule"></div>
+  </div>
+
+  <div class="transport">
+    <button class="play-btn" id="play-btn">Play Film</button>
+    <input class="scrubber" id="scrubber" type="range" min="0" max="8" step="0.01" value="3.2" />
+    <div class="timecode" id="timecode">03.20s / 08.00s &middot; f192</div>
+  </div>
+
+  <script>
+    const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+    const power4Out = (t) => 1 - Math.pow(1 - clamp(t), 4);
+    const power4In = (t) => Math.pow(clamp(t), 4);
+
+    function seek(t) {
+      const s1 = document.getElementById("scene-1");
+      const s2 = document.getElementById("scene-2");
+      const s3 = document.getElementById("scene-3");
+
+      // Scene 1: enter 0..0.7 (LEFT out->in), hold 0.7..2.0, exit 2.0..2.6 (LEFT)
+      const s1In = power4Out(t / 0.7);
+      const s1Out = power4In((t - 2.0) / 0.6);
+      const s1X = (1 - s1In) * 140 - s1Out * 220;
+      const s1Op = t > 2.6 ? 0 : (1 - s1Out) * clamp(t / 0.25);
+      s1.style.transform = `translate3d(${s1X.toFixed(1)}px, 0, 0)`;
+      s1.style.opacity = s1Op.toFixed(3);
+
+      // Scene 2: enter 2.2..2.9 (LEFT matching exit momentum), hold 2.9..5.1, exit 5.1..5.7 (Z-push)
+      const s2In = power4Out((t - 2.2) / 0.7);
+      const s2Out = power4In((t - 5.1) / 0.6);
+      const s2X = t < 2.2 ? 220 : (1 - s2In) * 220;
+      const s2Scale = 1 + s2Out * 0.22;
+      const s2Op = t < 2.2 || t > 5.7 ? 0 : clamp((t - 2.2) / 0.25) * (1 - s2Out);
+      s2.style.transform = `translate3d(${s2X.toFixed(1)}px, 0, 0) scale(${s2Scale.toFixed(3)})`;
+      s2.style.opacity = s2Op.toFixed(3);
+
+      // Scene 3: enter 5.3..6.0 (Z-push sign continuity), stillness hold 6.0..8.0
+      const s3In = power4Out((t - 5.3) / 0.7);
+      const s3Scale = 0.86 + s3In * 0.14;
+      const s3Op = t < 5.3 ? 0 : clamp((t - 5.3) / 0.3);
+      s3.style.transform = `scale(${s3Scale.toFixed(3)})`;
+      s3.style.opacity = s3Op.toFixed(3);
+
+      document.getElementById("carrier-rule").style.width = `${(t / 8) * 100}%`;
+      const frame = Math.round(t * 60);
+      document.getElementById("timecode").textContent = `${t.toFixed(2).padStart(5, "0")}s / 08.00s · f${frame}`;
+
+      let ledger = "Scene 1 Hold · Stillness";
+      if (t < 2.0) ledger = "Current: LEFT · Scene 1 Hold · Pre-cut Stillness";
+      else if (t < 3.0) ledger = "Current: LEFT · Seam 1->2 · power4.in -> power4.out";
+      else if (t < 5.0) ledger = "Current: LEFT · Scene 2 Carrier Showcase";
+      else if (t < 6.0) ledger = "Vector: Z-Push (+scale) · Seam 2->3 Matched Sign";
+      else ledger = "Scene 3 Climax · Deliberate Stillness";
+      document.getElementById("ledger-status").textContent = ledger;
+    }
+
+    window.seek = seek;
+    const scrubber = document.getElementById("scrubber");
+    const playBtn = document.getElementById("play-btn");
+    let playing = false;
+    let currentT = 3.2;
+    let lastTs = null;
+
+    function tick(ts) {
+      if (!playing) return;
+      if (lastTs !== null) {
+        currentT += (ts - lastTs) / 1000;
+        if (currentT > 8) currentT = 0;
+        scrubber.value = currentT;
+        seek(currentT);
+      }
+      lastTs = ts;
+      requestAnimationFrame(tick);
+    }
+
+    playBtn.addEventListener("click", () => {
+      playing = !playing;
+      playBtn.textContent = playing ? "Pause" : "Play Film";
+      lastTs = null;
+      if (playing) requestAnimationFrame(tick);
+    });
+    scrubber.addEventListener("input", (e) => {
+      playing = false;
+      playBtn.textContent = "Play Film";
+      currentT = parseFloat(e.target.value);
+      seek(currentT);
+    });
+
+    seek(3.2);
+  </script>
+</body>
+</html>

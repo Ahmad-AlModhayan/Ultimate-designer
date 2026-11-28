@@ -1,0 +1,5 @@
+interface:
+  display_name: "Explore Variants"
+  short_description: "Compare 3+ structurally distinct UI variants live"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Build Web Page"
+  short_description: "Design distinctive marketing and editorial sites"
+policy:
+  allow_implicit_invocation: false

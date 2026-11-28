@@ -1,0 +1,3 @@
+interface:
+  display_name: "Visual Verification"
+  short_description: "Browser and device finish gate checks"

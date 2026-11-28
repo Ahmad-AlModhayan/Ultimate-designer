@@ -1,0 +1,5 @@
+interface:
+  display_name: "Design Brief"
+  short_description: "Clarify audience, tasks, and visual direction"
+policy:
+  allow_implicit_invocation: false

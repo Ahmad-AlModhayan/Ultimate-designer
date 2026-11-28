@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meridian - Release and Canary Command Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #F8F9FB;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F4F8;
+      --border: #E2E6EE;
+      --border-strong: #CBD3E1;
+      --text-primary: #10151C;
+      --text-muted: #5B6574;
+      --accent: #1858D6;
+      --accent-soft: #EBF2FF;
+      --ok: #137A4B;
+      --ok-soft: #E7F6EE;
+      --warn: #A16207;
+      --warn-soft: #FEF5E3;
+      --danger: #B42318;
+      --danger-soft: #FDECEB;
+    }
+    html.dark {
+      --bg-canvas: #0D1014;
+      --bg-surface: #13171D;
+      --bg-subtle: #1A2028;
+      --border: #242C37;
+      --border-strong: #323D4C;
+      --text-primary: #F1F4F9;
+      --text-muted: #8E99A9;
+      --accent: #5C9BFF;
+      --accent-soft: rgba(92,155,255,0.14);
+      --ok: #34D399;
+      --ok-soft: rgba(52,211,153,0.12);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251,191,36,0.14);
+      --danger: #F87171;
+      --danger-soft: rgba(248,113,113,0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 13.5px;
+      height: 100vh;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell {
+      display: grid;
+      grid-template-columns: 224px 1fr 348px;
+      height: 100vh;
+    }
+    /* Sidebar */
+    aside.sidebar {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ws-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 18px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+    }
+    .ws-mark {
+      width: 22px; height: 22px; border-radius: 6px;
+      background: var(--text-primary); color: var(--bg-surface);
+      display: grid; place-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    }
+    .nav-group-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 14px 10px 6px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 2px;
+    }
+    .nav-item.active {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+    .nav-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+    .cluster-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .dot-ok {
+      display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--ok); margin-right: 6px;
+    }
+    /* Main pane */
+    main {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .topbar {
+      height: 56px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      height: 34px;
+      padding: 0 10px;
+      width: 310px;
+    }
+    .search-box input {
+      border: none; background: transparent; outline: none;
+      color: var(--text-primary); font: inherit; width: 100%; font-size: 13px;
+    }
+    .kbd {
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+      color: var(--text-muted); border: 1px solid var(--border-strong);
+      border-radius: 4px; padding: 1px 5px;
+    }
+    .topbar-right {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .btn {
+      height: 34px; padding: 0 12px; border-radius: 6px; font: inherit;
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-primary);
+    }
+    .btn-accent {
+      background: var(--accent); border-color: var(--accent); color: #fff;
+    }
+    .content {
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .head-row h1 {
+      font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 4px;
+    }
+    .head-row p { color: var(--text-muted); font-size: 13px; }
+    .tabs {
+      display: inline-flex; background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: 6px; padding: 3px; gap: 2px;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      height: 26px; padding: 0 11px; border-radius: 4px; font: inherit; font-size: 12px; font-weight: 500;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--bg-surface); color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+    /* Telemetry summary band */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .kpi {
+      padding: 14px 18px;
+      border-right: 1px solid var(--border);
+    }
+    .kpi:last-child { border-right: none; }
+    .kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+    .kpi-main {
+      display: flex; align-items: baseline; justify-content: space-between;
+    }
+    .kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums;
+    }
+    .kpi-delta {
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--ok);
+    }
+    /* Release table */
+    .table-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th {
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 500;
+      color: var(--text-muted); padding: 11px 16px;
+      border-bottom: 1px solid var(--border); background: var(--bg-subtle);
+    }
+    td {
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums; vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: var(--bg-subtle); }
+    tbody tr.selected { background: var(--accent-soft); }
+    .svc-name { font-weight: 600; color: var(--text-primary); }
+    .svc-sha { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+    }
+    .pill-ok { background: var(--ok-soft); color: var(--ok); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+    .pill-accent { background: var(--accent-soft); color: var(--accent); }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+    /* Inspector Drawer */
+    aside.inspector {
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .insp-head {
+      padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .insp-kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--accent); margin-bottom: 5px;
+    }
+    .insp-title { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
+    .insp-sub { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); }
+    .split-bar-box {
+      background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 6px;
+      padding: 12px; margin-bottom: 16px;
+    }
+    .split-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 11.5px; margin-bottom: 8px; font-weight: 600; white-space: nowrap; }
+    .split-track { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; display: flex; }
+    .split-canary { background: var(--accent); height: 100%; }
+    .check-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .check-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 11px; border: 1px solid var(--border); border-radius: 6px;
+    }
+    .check-row span:first-child { font-size: 12.5px; font-weight: 500; }
+    .check-val { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+    .spark-card {
+      border: 1px solid var(--border); border-radius: 6px; padding: 12px;
+    }
+    .spark-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+    .insp-actions {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 16px; border-top: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: var(--danger-soft); color: var(--danger); border-color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div>
+        <div class="ws-brand">
+          <div class="ws-mark">M</div>
+          <span>Meridian Ops</span>
+        </div>
+        <div class="nav-group-label">RELEASE CONTROL</div>
+        <div class="nav-item active"><span>Canary Rollouts</span><span class="nav-count">6</span></div>
+        <div class="nav-item"><span>Edge Gateways</span><span class="nav-count">14</span></div>
+        <div class="nav-item"><span>Error Budgets</span><span class="nav-count">99.98%</span></div>
+        <div class="nav-group-label">GOVERNANCE</div>
+        <div class="nav-item"><span>Audit Log</span><span class="nav-count">412</span></div>
+        <div class="nav-item"><span>Alert Policies</span><span class="nav-count">9</span></div>
+      </div>
+      <div class="cluster-foot">
+        <div><span class="dot-ok"></span>eu-west-1 &amp; us-east-1 healthy</div>
+        <div style="margin-top:4px; font-family:'JetBrains Mono',monospace; font-size:11px;">SLO burn: 0.04x (nominal)</div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div class="search-box">
+          <input type="text" placeholder="Filter services, commits, or tags..." id="search-input" />
+          <span class="kbd">&#8984;K</span>
+        </div>
+        <div class="topbar-right">
+          <button class="btn" id="theme-toggle">Toggle Dark Theme</button>
+          <button class="btn btn-accent">New Canary Gate</button>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="head-row">
+          <div>
+            <h1>Active Release Waves</h1>
+            <p>Progressive traffic shifts gated automatically on p99 latency and 5xx error budgets.</p>
+          </div>
+          <div class="tabs">
+            <button class="tab-btn active" data-env="all">All (6)</button>
+            <button class="tab-btn" data-env="prod">Production</button>
+            <button class="tab-btn" data-env="staging">Staging</button>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi">
+            <div class="kpi-label">Global Canary p99 Latency</div>
+            <div class="kpi-main">
+              <span class="kpi-val">41.8 ms</span>
+              <span class="kpi-delta">-3.2 ms vs baseline</span>
+            </div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Weighted 5xx Error Rate</div>
+            <div class="kpi-main">
+              <span class="kpi-val">0.012%</span>
+              <span class="kpi-delta">Within 0.05% budget</span>
+            </div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Automated Gate Checks</div>
+            <div class="kpi-main">
+              <span class="kpi-val">18 / 18</span>
+              <span class="kpi-delta">Zero rollbacks today</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>SERVICE &amp; REVISION</th>
+                <th>ENV</th>
+                <th>TRAFFIC</th>
+                <th>P99</th>
+                <th>5XX RATE</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="release-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <aside class="inspector">
+      <div>
+        <div class="insp-head">
+          <div class="insp-kicker">CANARY INSPECTOR</div>
+          <div class="insp-title" id="insp-name">checkout-ledger</div>
+          <div class="insp-sub" id="insp-meta">rev v2.41.0-rc3 &middot; 9f84a2c &middot; prod-eu</div>
+        </div>
+
+        <div class="split-bar-box">
+          <div class="split-head">
+            <span>Canary Traffic Split</span>
+            <span class="mono" id="insp-split-text">25% canary / 75% stable</span>
+          </div>
+          <div class="split-track">
+            <div class="split-canary" id="insp-split-bar" style="width: 25%"></div>
+          </div>
+        </div>
+
+        <div class="check-list">
+          <div class="check-row">
+            <span>p99 Latency Delta</span>
+            <span class="check-val" id="insp-p99" style="color: var(--ok);">38.4 ms (-2.1%)</span>
+          </div>
+          <div class="check-row">
+            <span>Error Budget Burn</span>
+            <span class="check-val" id="insp-err" style="color: var(--ok);">0.008%</span>
+          </div>
+          <div class="check-row">
+            <span>DB Connection Saturation</span>
+            <span class="check-val" id="insp-db">31% nominal</span>
+          </div>
+        </div>
+
+        <div class="spark-card">
+          <div class="spark-head">
+            <span>Canary vs. Stable p99 (15m)</span>
+            <span class="mono">ms</span>
+          </div>
+          <svg viewBox="0 0 280 78" width="100%" height="74" role="img" aria-label="Canary latency sparkline">
+            <line x1="0" y1="58" x2="280" y2="58" stroke="var(--border)" stroke-dasharray="3 3" />
+            <path d="M4 46 L48 44 L92 49 L136 45 L180 47 L224 44 L276 46" fill="none" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <path id="insp-spark" d="M4 50 L48 42 L92 40 L136 37 L180 39 L224 35 L276 34" fill="none" stroke="var(--accent)" stroke-width="2.2" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="insp-actions">
+        <button class="btn btn-danger" id="rollback-btn">Abort &amp; Rollback</button>
+        <button class="btn btn-accent" id="promote-btn">Promote to 100%</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const releases = [
+      { id: "checkout-ledger", sha: "v2.41.0-rc3 · 9f84a2c", env: "prod", pct: 25, p99: "38.4 ms", err: "0.008%", status: "Canary 25%", tone: "accent", db: "31% nominal", spark: "M4 50 L48 42 L92 40 L136 37 L180 39 L224 35 L276 34" },
+      { id: "invoice-pdf-worker", sha: "v1.18.4 · 4c11d90", env: "prod", pct: 100, p99: "112.0 ms", err: "0.015%", status: "Healthy", tone: "ok", db: "24% nominal", spark: "M4 40 L48 41 L92 38 L136 39 L180 36 L224 38 L276 35" },
+      { id: "edge-auth-router", sha: "v4.09.1 · e721b08", env: "prod", pct: 50, p99: "14.2 ms", err: "0.004%", status: "Canary 50%", tone: "accent", db: "18% nominal", spark: "M4 56 L48 54 L92 53 L136 50 L180 51 L224 49 L276 47" },
+      { id: "webhook-dispatcher", sha: "v3.02.9 · b91c771", env: "prod", pct: 10, p99: "64.7 ms", err: "0.039%", status: "Holding 10%", tone: "warn", db: "68% elevated", spark: "M4 46 L48 48 L92 36 L136 30 L180 34 L224 29 L276 31" },
+      { id: "search-indexer", sha: "v2.07.2 · 11a8f34", env: "staging", pct: 100, p99: "28.9 ms", err: "0.000%", status: "Verified", tone: "ok", db: "19% nominal", spark: "M4 52 L48 49 L92 47 L136 48 L180 44 L224 45 L276 42" },
+      { id: "billing-webhooks", sha: "v1.44.0 · 7d02e19", env: "staging", pct: 50, p99: "33.1 ms", err: "0.011%", status: "Canary 50%", tone: "accent", db: "22% nominal", spark: "M4 48 L48 45 L92 46 L136 41 L180 40 L224 38 L276 37" }
+    ];
+
+    let activeId = releases[0].id;
+    let currentEnv = "all";
+    let query = "";
+
+    function renderTable() {
+      const tbody = document.getElementById("release-rows");
+      const filtered = releases.filter((r) => {
+        const envOk = currentEnv === "all" || r.env === currentEnv;
+        const qOk = !query || r.id.includes(query) || r.sha.includes(query);
+        return envOk && qOk;
+      });
+      tbody.innerHTML = filtered.map((r) => {
+        const pillCls = r.tone === "ok" ? "pill-ok" : r.tone === "warn" ? "pill-warn" : "pill-accent";
+        return `<tr class="${r.id === activeId ? 'selected' : ''}" data-id="${r.id}">
+          <td><div class="svc-name">${r.id}</div><div class="svc-sha">${r.sha}</div></td>
+          <td class="mono">${r.env}</td>
+          <td class="mono">${r.pct}%</td>
+          <td class="mono">${r.p99}</td>
+          <td class="mono">${r.err}</td>
+          <td><span class="pill ${pillCls}">${r.status}</span></td>
+        </tr>`;
+      }).join("");
+
+      tbody.querySelectorAll("tr").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          activeId = tr.dataset.id;
+          renderTable();
+          updateInspector(releases.find((x) => x.id === activeId));
+        });
+      });
+    }
+
+    function updateInspector(r) {
+      if (!r) return;
+      document.getElementById("insp-name").textContent = r.id;
+      document.getElementById("insp-meta").textContent = `${r.sha} · ${r.env}`;
+      document.getElementById("insp-split-text").textContent = `${r.pct}% canary / ${100 - r.pct}% stable`;
+      document.getElementById("insp-split-bar").style.width = `${r.pct}%`;
+      document.getElementById("insp-p99").textContent = r.p99;
+      document.getElementById("insp-err").textContent = r.err;
+      document.getElementById("insp-db").textContent = r.db;
+      document.getElementById("insp-spark").setAttribute("d", r.spark);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        currentEnv = b.dataset.env;
+        renderTable();
+      });
+    });
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      query = e.target.value.trim().toLowerCase();
+      renderTable();
+    });
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+    });
+    document.getElementById("promote-btn").addEventListener("click", () => {
+      const r = releases.find((x) => x.id === activeId);
+      if (r) { r.pct = 100; r.status = "Healthy"; r.tone = "ok"; renderTable(); updateInspector(r); }
+    });
+    document.getElementById("rollback-btn").addEventListener("click", () => {
+      const r = releases.find((x) => x.id === activeId);
+      if (r) { r.pct = 0; r.status = "Rolled back"; r.tone = "warn"; renderTable(); updateInspector(r); }
+    });
+
+    renderTable();
+    updateInspector(releases[0]);
+  </script>
+</body>
+</html>

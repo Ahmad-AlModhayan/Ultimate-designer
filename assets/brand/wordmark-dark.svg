@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 68" width="440" height="68" role="img" aria-label="Ultimate Designer">
+  <rect x="2" y="10" width="48" height="48" rx="10" fill="#F5F3EE"/>
+  <path d="M16 22V38C16 42.4183 19.5817 46 24 46H28" stroke="#111315" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M26 22H32C35.866 22 39 25.134 39 29V39C39 42.866 35.866 46 32 46" stroke="#D97A46" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="28" cy="34" r="3" fill="#111315"/>
+  <text x="68" y="37" fill="#F5F3EE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="0.06em">ULTIMATE DESIGNER</text>
+  <text x="69" y="54" fill="#9AA3AD" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.16em">20 COMPOSABLE AGENT DESIGN SKILLS</text>
+</svg>

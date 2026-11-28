@@ -1,0 +1,3 @@
+interface:
+  display_name: "Component Craft"
+  short_description: "Composable shadcn, Radix, and Tailwind primitives"

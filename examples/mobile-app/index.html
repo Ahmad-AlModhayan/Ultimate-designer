@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cadence - Trail, Elevation and Pace Mobile Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #E8EAE6;
+      color: #141714;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 32px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .stage-head {
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 22px;
+    }
+    .stage-head h1 {
+      font-size: 20px; font-weight: 700; letter-spacing: -0.02em;
+    }
+    .stage-head span {
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #545B54;
+    }
+    .phones-row {
+      display: grid;
+      grid-template-columns: repeat(3, 336px);
+      gap: 36px;
+      align-items: start;
+    }
+    .phone {
+      width: 336px;
+      height: 716px;
+      background: #0D0F0D;
+      border-radius: 48px;
+      padding: 12px;
+      box-shadow: 0 24px 60px rgba(20, 23, 20, 0.16);
+      border: 1px solid #2A2E2A;
+    }
+    .screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 38px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .screen.light { background: #F7F7F4; color: #121512; }
+    .screen.dark { background: #101412; color: #F2F4F0; }
+    .status-bar {
+      height: 44px;
+      padding: 12px 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      position: relative;
+      z-index: 5;
+    }
+    .island {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 24px;
+      border-radius: 999px;
+      background: #000;
+    }
+    .body-pad {
+      padding: 12px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .date-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: #636A63;
+      letter-spacing: 0.04em;
+    }
+    .large-title {
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      margin-top: 2px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E3E5DF;
+      border-radius: 18px;
+      padding: 15px;
+    }
+    .card-dark {
+      background: #1A201C;
+      border: 1px solid #29322C;
+      border-radius: 18px;
+      padding: 15px;
+    }
+    .mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-pair {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .big-stat {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .tag-green {
+      font-size: 11px; font-weight: 600;
+      color: #166534; background: #DCFCE7;
+      padding: 3px 9px; border-radius: 999px;
+    }
+    .trail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid #ECEEE9;
+    }
+    .trail-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .trail-title { font-size: 14px; font-weight: 600; }
+    .trail-sub { font-size: 12px; color: #646B64; margin-top: 2px; }
+    /* Tab bar with >=44px target zones */
+    .tab-bar {
+      height: 68px;
+      padding: 6px 16px 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid #E3E5DF;
+      background: rgba(247, 247, 244, 0.92);
+    }
+    .screen.dark .tab-bar {
+      background: rgba(16, 20, 18, 0.94);
+      border-top-color: #242C26;
+    }
+    .tab-item {
+      min-height: 44px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-size: 10.5px; font-weight: 600; color: #757C75;
+    }
+    .tab-item.active { color: #2D6A4F; }
+    .screen.dark .tab-item.active { color: #52B788; }
+    .home-bar {
+      position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%);
+      width: 112px; height: 4px; border-radius: 999px; background: currentColor; opacity: 0.28;
+    }
+    /* Map screen */
+    .map-canvas {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      background: #111815;
+    }
+    .hud-pill {
+      position: absolute; top: 14px; left: 16px; right: 16px;
+      background: rgba(16, 20, 18, 0.88);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(8px);
+    }
+    .sheet {
+      background: #181E1A;
+      border-top: 1px solid #2A352E;
+      border-radius: 26px 26px 0 0;
+      padding: 10px 18px 20px;
+      z-index: 3;
+    }
+    .grabber {
+      width: 38px; height: 4px; border-radius: 999px;
+      background: rgba(255,255,255,0.22); margin: 0 auto 12px;
+    }
+    .telemetry-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tele-val { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -0.02em; }
+    .tele-lbl { font-size: 11px; color: #8A968D; margin-top: 2px; }
+    .ctrl-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .touch-btn {
+      min-height: 46px; border-radius: 14px; border: none;
+      font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .touch-pause { background: #2D6A4F; color: #fff; }
+    .touch-lap { background: #262E29; color: #F2F4F0; border: 1px solid #36413A; }
+  </style>
+</head>
+<body>
+  <div class="stage-head">
+    <h1>Cadence &middot; Trail, Elevation &amp; Pace Companion</h1>
+    <span>iOS HIG &middot; Safe Areas &middot; 44pt+ Thumb Targets &middot; Dynamic Type</span>
+  </div>
+
+  <div class="phones-row">
+    <!-- FRAME 1: Trail Log -->
+    <div class="phone">
+      <div class="screen light">
+        <div class="status-bar">
+          <span>09:41</span>
+          <div class="island"></div>
+          <span>5G &middot; 92%</span>
+        </div>
+        <div class="body-pad">
+          <div>
+            <div class="date-kicker">SATURDAY &middot; RIDGE LOG</div>
+            <div class="large-title">Today</div>
+          </div>
+
+          <div class="card">
+            <div class="stat-pair">
+              <div>
+                <div style="font-size:12px; color:#646B64;">Weekly Ascent</div>
+                <div class="big-stat">2,840 m</div>
+              </div>
+              <span class="tag-green">+18% vs avg</span>
+            </div>
+            <svg viewBox="0 0 264 92" width="100%" height="92" role="img" aria-label="Weekly elevation climb curve">
+              <line x1="0" y1="74" x2="264" y2="74" stroke="#E5E7EB" />
+              <path d="M4 74 L4 58 L52 48 L100 52 L148 28 L196 34 L260 12 L260 74 Z" fill="rgba(45,106,79,0.12)" />
+              <path d="M4 58 L52 48 L100 52 L148 28 L196 34 L260 12" fill="none" stroke="#2D6A4F" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="260" cy="12" r="4" fill="#2D6A4F" />
+              <text x="4" y="88" fill="#6B7280" font-family="JetBrains Mono, monospace" font-size="9">MON</text>
+              <text x="122" y="88" fill="#6B7280" font-family="JetBrains Mono, monospace" font-size="9">THU</text>
+              <text x="238" y="88" fill="#121512" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">SAT</text>
+            </svg>
+          </div>
+
+          <div class="card" style="flex:1;">
+            <div style="font-size:12px; font-weight:700; color:#5A625A; margin-bottom:6px;">RECENT TRAILS</div>
+            <div class="trail-row">
+              <div>
+                <div class="trail-title">North Pine Traverse</div>
+                <div class="trail-sub">14.2 km &middot; 820 m gain</div>
+              </div>
+              <span class="mono-num" style="font-size:13px; font-weight:600;">1h 48m</span>
+            </div>
+            <div class="trail-row">
+              <div>
+                <div class="trail-title">Granite Saddle Loop</div>
+                <div class="trail-sub">9.6 km &middot; 510 m gain</div>
+              </div>
+              <span class="mono-num" style="font-size:13px; font-weight:600;">1h 12m</span>
+            </div>
+            <div class="trail-row">
+              <div>
+                <div class="trail-title">Cedar Creek Tempo</div>
+                <div class="trail-sub">6.4 km &middot; 140 m gain</div>
+              </div>
+              <span class="mono-num" style="font-size:13px; font-weight:600;">31m 08s</span>
+            </div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab-item active"><span>Today</span></div>
+          <div class="tab-item"><span>Record</span></div>
+          <div class="tab-item"><span>Readiness</span></div>
+        </div>
+        <div class="home-bar"></div>
+      </div>
+    </div>
+
+    <!-- FRAME 2: Active Topographic Map + Bottom Detent Sheet -->
+    <div class="phone">
+      <div class="screen dark">
+        <div class="status-bar">
+          <span>09:41</span>
+          <div class="island"></div>
+          <span>GPS Locked</span>
+        </div>
+        <div class="map-canvas">
+          <svg viewBox="0 0 312 390" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Topographic trail contour map">
+            <rect width="312" height="390" fill="#101714" />
+            <!-- Contour lines -->
+            <path d="M-20 80 Q 80 30, 170 95 T 330 60" fill="none" stroke="#1E2C25" stroke-width="1.2" />
+            <path d="M-20 125 Q 95 70, 185 135 T 330 110" fill="none" stroke="#22322A" stroke-width="1.2" />
+            <path d="M-20 175 Q 110 120, 200 185 T 330 165" fill="none" stroke="#26382F" stroke-width="1.2" />
+            <path d="M-20 230 Q 120 175, 210 235 T 330 220" fill="none" stroke="#1E2C25" stroke-width="1.2" />
+            <path d="M-20 290 Q 90 250, 190 295 T 330 285" fill="none" stroke="#1B2822" stroke-width="1.2" />
+            <!-- Trail path -->
+            <path d="M46 318 C74 265, 118 242, 138 198 C158 156, 205 142, 246 92" fill="none" stroke="#52B788" stroke-width="4" stroke-linecap="round" />
+            <circle cx="46" cy="318" r="5" fill="#95D5B2" />
+            <circle cx="246" cy="92" r="7" fill="#D97A46" stroke="#101714" stroke-width="2.5" />
+            <text x="200" y="76" fill="#E6EAE7" font-family="JetBrains Mono, monospace" font-size="10">Summit 1,940m</text>
+          </svg>
+          <div class="hud-pill">
+            <div>
+              <div style="font-size:11px; color:#8A968D;">NORTH RIDGE</div>
+              <div style="font-size:14px; font-weight:600;">Milepost 6 &middot; Steep Ascent</div>
+            </div>
+            <span class="mono-num" style="color:#52B788; font-size:13px; font-weight:600;">+11.4%</span>
+          </div>
+        </div>
+        <div class="sheet">
+          <div class="grabber"></div>
+          <div class="telemetry-grid">
+            <div>
+              <div class="tele-val">08.4 km</div>
+              <div class="tele-lbl">Distance</div>
+            </div>
+            <div>
+              <div class="tele-val">5:18 /km</div>
+              <div class="tele-lbl">GAP Pace</div>
+            </div>
+            <div>
+              <div class="tele-val">158 bpm</div>
+              <div class="tele-lbl">Zone 3</div>
+            </div>
+          </div>
+          <div class="ctrl-row">
+            <button class="touch-btn touch-pause">Pause Split</button>
+            <button class="touch-btn touch-lap">Mark Waypoint</button>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab-item"><span>Today</span></div>
+          <div class="tab-item active"><span>Record</span></div>
+          <div class="tab-item"><span>Readiness</span></div>
+        </div>
+        <div class="home-bar"></div>
+      </div>
+    </div>
+
+    <!-- FRAME 3: Conditioning & Recovery -->
+    <div class="phone">
+      <div class="screen dark">
+        <div class="status-bar">
+          <span>09:41</span>
+          <div class="island"></div>
+          <span>5G &middot; 92%</span>
+        </div>
+        <div class="body-pad">
+          <div>
+            <div class="date-kicker">AEROBIC LOAD &middot; 7 DAYS</div>
+            <div class="large-title">Readiness</div>
+          </div>
+
+          <div class="card-dark">
+            <div class="stat-pair" style="margin-bottom:14px;">
+              <div>
+                <div style="font-size:12px; color:#8A968D;">Strain Balance</div>
+                <div class="big-stat" style="color:#52B788;">Optimal 86</div>
+              </div>
+              <span class="mono-num" style="font-size:12px; color:#8A968D;">HRV 68 ms</span>
+            </div>
+            <svg viewBox="0 0 264 96" width="100%" height="96" role="img" aria-label="7 day training load bar chart">
+              <rect x="8" y="42" width="22" height="36" rx="5" fill="#2A352E" />
+              <rect x="44" y="30" width="22" height="48" rx="5" fill="#2A352E" />
+              <rect x="80" y="48" width="22" height="30" rx="5" fill="#2A352E" />
+              <rect x="116" y="18" width="22" height="60" rx="5" fill="#52B788" />
+              <rect x="152" y="34" width="22" height="44" rx="5" fill="#2A352E" />
+              <rect x="188" y="24" width="22" height="54" rx="5" fill="#52B788" />
+              <rect x="224" y="14" width="22" height="64" rx="5" fill="#D97A46" />
+              <text x="12" y="92" fill="#8A968D" font-family="JetBrains Mono, monospace" font-size="9">M</text>
+              <text x="48" y="92" fill="#8A968D" font-family="JetBrains Mono, monospace" font-size="9">T</text>
+              <text x="84" y="92" fill="#8A968D" font-family="JetBrains Mono, monospace" font-size="9">W</text>
+              <text x="120" y="92" fill="#8A968D" font-family="JetBrains Mono, monospace" font-size="9">T</text>
+              <text x="156" y="92" fill="#8A968D" font-family="JetBrains Mono, monospace" font-size="9">F</text>
+              <text x="192" y="92" fill="#8A968D" font-family="JetBrains Mono, monospace" font-size="9">S</text>
+              <text x="228" y="92" fill="#F2F4F0" font-family="JetBrains Mono, monospace" font-size="9">S</text>
+            </svg>
+          </div>
+
+          <div class="card-dark" style="flex:1;">
+            <div style="font-size:12px; font-weight:700; color:#8A968D; margin-bottom:10px;">HEART RATE ZONES</div>
+            <div style="display:flex; flex-direction:column; gap:10px; font-size:13px;">
+              <div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Z2 Aerobic Base</span><span class="mono-num">64%</span></div>
+                <div style="height:6px; background:#242C26; border-radius:999px;"><div style="width:64%; height:100%; background:#52B788; border-radius:999px;"></div></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Z3 Tempo Climb</span><span class="mono-num">24%</span></div>
+                <div style="height:6px; background:#242C26; border-radius:999px;"><div style="width:24%; height:100%; background:#D97A46; border-radius:999px;"></div></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Z4 Threshold</span><span class="mono-num">12%</span></div>
+                <div style="height:6px; background:#242C26; border-radius:999px;"><div style="width:12%; height:100%; background:#E76F51; border-radius:999px;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab-item"><span>Today</span></div>
+          <div class="tab-item"><span>Record</span></div>
+          <div class="tab-item active"><span>Readiness</span></div>
+        </div>
+        <div class="home-bar"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

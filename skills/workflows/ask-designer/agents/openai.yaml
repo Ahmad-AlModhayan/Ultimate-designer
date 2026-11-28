@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ask Designer"
+  short_description: "Route to the right design workflow or foundation"
+policy:
+  allow_implicit_invocation: false

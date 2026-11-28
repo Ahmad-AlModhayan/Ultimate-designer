@@ -1,0 +1,5 @@
+interface:
+  display_name: "Brand Kit"
+  short_description: "Build brand identity, tokens, and Brand Board"
+policy:
+  allow_implicit_invocation: false

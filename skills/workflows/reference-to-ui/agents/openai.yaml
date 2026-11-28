@@ -1,0 +1,5 @@
+interface:
+  display_name: "Reference to UI"
+  short_description: "Convert screenshots or Figma frames into clean UI"
+policy:
+  allow_implicit_invocation: false

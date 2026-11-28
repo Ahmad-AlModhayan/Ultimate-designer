@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sora Acoustic Lab - Baseline AI Output (Without Ultimate Designer)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #0b0b14;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(139, 92, 246, 0.28), transparent 45%),
+        radial-gradient(circle at 82% 18%, rgba(59, 130, 246, 0.24), transparent 42%);
+    }
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+    .logo-dot {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    }
+    .nav-links { display: flex; gap: 24px; color: #94a3b8; font-size: 14px; }
+    .nav-btn {
+      background: linear-gradient(90deg, #7c3aed, #2563eb);
+      color: #fff; border: none; padding: 9px 18px; border-radius: 999px;
+      font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .hero {
+      max-width: 960px;
+      margin: 34px auto 0;
+      padding: 0 28px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 52px;
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    h1 span {
+      background: linear-gradient(90deg, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .sub {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: #94a3b8;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    .cta-row { display: flex; justify-content: center; gap: 14px; margin-bottom: 40px; }
+    .btn-primary {
+      background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+      color: #fff; padding: 13px 24px; border-radius: 10px; font-weight: 600; font-size: 14px;
+      border: none; box-shadow: 0 10px 30px rgba(124, 58, 237, 0.35);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06); color: #e2e8f0; padding: 13px 24px;
+      border-radius: 10px; font-weight: 600; font-size: 14px; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .cards {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      text-align: left;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .icon-tile {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(139, 92, 246, 0.35);
+      display: grid; place-items: center; color: #c4b5fd; font-weight: 700;
+    }
+    .badge { font-size: 12px; color: #64748b; font-weight: 700; }
+    .card h3 { font-size: 17px; margin-bottom: 8px; font-weight: 700; }
+    .card p { font-size: 14px; color: #94a3b8; line-height: 1.55; }
+    .metrics {
+      max-width: 760px; margin: 4px auto 0;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+    .m-val { font-size: 26px; font-weight: 800; color: #a78bfa; }
+    .m-lbl { font-size: 12px; color: #64748b; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="logo"><div class="logo-dot"></div> Sora Acoustic Lab</div>
+    <nav class="nav-links">
+      <span>Features</span><span>Solutions</span><span>Pricing</span><span>About</span>
+    </nav>
+    <button class="nav-btn">Get Started &rarr;</button>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">NEXT-GEN ACOUSTIC INNOVATION</div>
+    <h1>Revolutionize Your <span>Acoustic Experience</span> Today</h1>
+    <p class="sub">
+      Unlock seamless sound perfection with our cutting-edge, AI-powered timber panel platform built for modern studios and enterprise spaces.
+    </p>
+    <div class="cta-row">
+      <button class="btn-primary">Start Free Quote &rarr;</button>
+      <button class="btn-ghost">Learn More &rarr;</button>
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <div class="card-top"><div class="icon-tile">~</div><span class="badge">01</span></div>
+      <h3>Seamless Sound Control</h3>
+      <p>Experience effortless acoustic clarity across rooms with next-generation absorption technology.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"><div class="icon-tile">*</div><span class="badge">02</span></div>
+      <h3>Elevate Studio Aesthetics</h3>
+      <p>Transform any workspace with sleek, modern, and sustainable wooden panel solutions.</p>
+    </div>
+    <div class="card">
+      <div class="card-top"><div class="icon-tile">+</div><span class="badge">03</span></div>
+      <h3>Rapid Smart Deployment</h3>
+      <p>Scale acoustic coverage fast · Fast · Reliable · Modular · Custom built for every team.</p>
+    </div>
+  </section>
+
+  <div class="metrics">
+    <div><div class="m-val">10x</div><div class="m-lbl">Faster Sound Clarity</div></div>
+    <div><div class="m-val">99.9%</div><div class="m-lbl">Studio Satisfaction</div></div>
+    <div><div class="m-val">500+</div><div class="m-lbl">Global Clients</div></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Build Mobile App"
+  short_description: "Design iOS, Android, and Expo mobile apps"
+policy:
+  allow_implicit_invocation: false

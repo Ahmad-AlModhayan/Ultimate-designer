@@ -1,0 +1,25 @@
+{
+  "name": "ultimate-designer",
+  "owner": {
+    "name": "Ahmad AlModhayan",
+    "url": "https://github.com/Ahmad-AlModhayan/Ultimate-designer"
+  },
+  "description": "Composable agent design skills for web pages, product interfaces, mobile apps, branding, motion video, and design review.",
+  "plugins": [
+    {
+      "name": "ultimate-designer",
+      "source": "./",
+      "description": "20 composable design skills split into 12 user-invoked workflows and 8 model-invoked craft foundations.",
+      "category": "design",
+      "keywords": [
+        "design",
+        "ui-ux",
+        "frontend",
+        "design-systems",
+        "motion",
+        "accessibility",
+        "design-review"
+      ]
+    }
+  ]
+}

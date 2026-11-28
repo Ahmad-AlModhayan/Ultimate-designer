@@ -1,0 +1,5 @@
+interface:
+  display_name: "Steer UI"
+  short_description: "Apply targeted visual and UX refinement moves"
+policy:
+  allow_implicit_invocation: false

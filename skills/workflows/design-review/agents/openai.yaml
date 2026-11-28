@@ -1,0 +1,5 @@
+interface:
+  display_name: "Design Review"
+  short_description: "Two-axis design critique, finish gate, and retro"
+policy:
+  allow_implicit_invocation: false

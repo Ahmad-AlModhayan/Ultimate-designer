@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ultimate Designer - Live UI Showcase Gallery</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #F6F5F2;
+      color: #141619;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      padding: 48px 36px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    header { padding-bottom: 24px; border-bottom: 1px solid #DCDAD3; margin-bottom: 32px; }
+    h1 { font-size: 32px; letter-spacing: -0.025em; margin-bottom: 8px; }
+    p { color: #555A60; font-size: 15px; line-height: 1.5; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    a.card {
+      display: block; text-decoration: none; color: inherit;
+      background: #FFFFFF; border: 1px solid #DCDAD3; border-radius: 10px; padding: 22px;
+      transition: transform 0.16s ease-out, border-color 0.16s ease-out;
+    }
+    a.card:hover { transform: translateY(-2px); border-color: #141619; }
+    .tag {
+      display: inline-block; font-family: ui-monospace, monospace; font-size: 11px;
+      color: #A9532A; margin-bottom: 8px;
+    }
+    .card h2 { font-size: 18px; margin-bottom: 8px; }
+    .card p { font-size: 13.5px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Ultimate Designer Live Showcases</h1>
+      <p>Self-contained, runnable UI artifacts demonstrating each workflow and foundation across web, product UI, mobile, motion video, and two-axis design critique.</p>
+    </header>
+    <div class="grid">
+      <a class="card" href="./before-after/without-ultimate-designer.html">
+        <span class="tag">BEFORE · BASELINE AI SLOP</span>
+        <h2>Sora Acoustic Lab (Without)</h2>
+        <p>Generic dark-purple gradients, Inter typography, ALL-CAPS eyebrows, and identical SaaS icon cards.</p>
+      </a>
+      <a class="card" href="./before-after/with-ultimate-designer.html">
+        <span class="tag">AFTER · /build-web-page + visual-taste</span>
+        <h2>Sora Acoustic Lab (With)</h2>
+        <p>Subject-grounded hinoki and cedar architecture with interactive frequency response cross-section.</p>
+      </a>
+      <a class="card" href="./web-page/index.html">
+        <span class="tag">/build-web-page + /brand-kit</span>
+        <h2>Kestrel Precision Instruments</h2>
+        <p>Nordic barometer launch page with live clickable hPa dial simulation and clean editorial rails.</p>
+      </a>
+      <a class="card" href="./product-ui/index.html">
+        <span class="tag">/build-product-ui + design-systems</span>
+        <h2>Meridian Canary Console</h2>
+        <p>Operational dashboard with hairline depth hierarchy, light/dark toggle, filters, and live rollout inspector.</p>
+      </a>
+      <a class="card" href="./mobile-app/index.html">
+        <span class="tag">/build-mobile-app + motion-craft</span>
+        <h2>Cadence Mobile Suite</h2>
+        <p>Three native iOS screens with safe areas, Dynamic Type, topographic trail contour map, and 44pt+ controls.</p>
+      </a>
+      <a class="card" href="./motion-video/index.html">
+        <span class="tag">/build-motion-video + VECTOR-LAW</span>
+        <h2>Seekable Launch Film</h2>
+        <p>Deterministic HTML/CSS/JS motion timeline with interactive scrubber and live Vector Law seam readout.</p>
+      </a>
+      <a class="card" href="./design-review/index.html">
+        <span class="tag">/design-review + BROWSER-GATE</span>
+        <h2>Two-Axis Critique Report</h2>
+        <p>Unmerged Craft vs. Guidelines/Browser Gate audit cards, 4-breakpoint matrix, and ranked fix order.</p>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

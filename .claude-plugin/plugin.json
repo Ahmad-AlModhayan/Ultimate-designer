@@ -1,0 +1,43 @@
+{
+  "name": "ultimate-designer",
+  "version": "1.0.0",
+  "description": "Composable agent design skills: sharp workflows, anti-slop craft foundations, and browser-verified finish gates.",
+  "author": {
+    "name": "Ahmad AlModhayan",
+    "url": "https://github.com/Ahmad-AlModhayan"
+  },
+  "homepage": "https://github.com/Ahmad-AlModhayan/Ultimate-designer",
+  "repository": "https://github.com/Ahmad-AlModhayan/Ultimate-designer",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "ui-ux",
+    "frontend-design",
+    "design-systems",
+    "motion",
+    "accessibility",
+    "skills"
+  ],
+  "skills": [
+    "./skills/workflows/ask-designer",
+    "./skills/workflows/setup-ultimate-designer",
+    "./skills/workflows/design-brief",
+    "./skills/workflows/brand-kit",
+    "./skills/workflows/explore-variants",
+    "./skills/workflows/build-web-page",
+    "./skills/workflows/build-product-ui",
+    "./skills/workflows/build-mobile-app",
+    "./skills/workflows/build-motion-video",
+    "./skills/workflows/reference-to-ui",
+    "./skills/workflows/steer-ui",
+    "./skills/workflows/design-review",
+    "./skills/foundations/design-grilling",
+    "./skills/foundations/design-language",
+    "./skills/foundations/visual-taste",
+    "./skills/foundations/design-systems",
+    "./skills/foundations/component-craft",
+    "./skills/foundations/motion-craft",
+    "./skills/foundations/web-interface-guidelines",
+    "./skills/foundations/visual-verification"
+  ]
+}

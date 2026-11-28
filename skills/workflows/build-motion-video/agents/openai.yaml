@@ -1,0 +1,5 @@
+interface:
+  display_name: "Build Motion Video"
+  short_description: "Create seekable HTML motion and launch videos"
+policy:
+  allow_implicit_invocation: false
